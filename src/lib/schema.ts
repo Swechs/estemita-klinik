@@ -1,142 +1,125 @@
-import { clinicConfig } from "@/lib/site-config";
+import type { Metadata } from "next";
+import { clinicConfig as c, revisionDate } from "./site-config";
+import type { Service } from "@/data/services";
+import type { Guide } from "@/data/blog";
 
-export function generateLocalBusinessSchema() {
+export const absolute = (path: string) => new URL(path, c.siteUrl).href;
+const businessId = absolute("/#merkez");
+const siteId = absolute("/#site");
+
+export function pageMeta(
+  path: string,
+  title: string,
+  description: string,
+  article = false,
+): Metadata {
+  const image = {
+    url: absolute("/bakim/paylasim.jpg"),
+    width: 1200,
+    height: 630,
+    alt: "Estemita Klinik, Isparta",
+  };
   return {
-    "@context": "https://schema.org",
-    "@type": clinicConfig.schemaType,
-    name: clinicConfig.name,
-    description: clinicConfig.tagline,
-    url: clinicConfig.siteUrl,
-    telephone: "+90 246 260 28 28",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: clinicConfig.streetAddress,
-      addressLocality: clinicConfig.city,
-      postalCode: clinicConfig.postalCode,
-      addressCountry: "TR",
+    title,
+    description,
+    alternates: { canonical: absolute(path) },
+    openGraph: {
+      type: article ? "article" : "website",
+      title,
+      description,
+      url: absolute(path),
+      locale: "tr_TR",
+      siteName: c.name,
+      images: [image],
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: clinicConfig.geo.lat,
-      longitude: clinicConfig.geo.lng,
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "09:00",
-        closes: "19:00",
-      },
+  };
+}
+
+export const businessSchema = {
+  "@type": "HealthAndBeautyBusiness",
+  "@id": businessId,
+  name: c.name,
+  url: c.siteUrl,
+  telephone: c.phoneHref.slice(4),
+  hasMap: c.googleMapsUrl,
+  sameAs: [c.instagram],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: c.streetAddress,
+    addressLocality: "Isparta",
+    addressRegion: "Isparta",
+    postalCode: c.postalCode,
+    addressCountry: "TR",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
     ],
-    sameAs: [clinicConfig.instagram],
-  };
-}
+    opens: "09:00",
+    closes: "19:00",
+  },
+  areaServed: { "@type": "City", name: c.city },
+};
+export const websiteSchema = {
+  "@type": "WebSite",
+  "@id": siteId,
+  url: c.siteUrl,
+  name: c.name,
+  inLanguage: "tr",
+  publisher: { "@id": businessId },
+};
 
-export function generateServiceSchema(
-  serviceName: string,
-  serviceDescription: string,
-  serviceUrl: string
-) {
+export type Crumb = { name: string; path: string };
+export function breadcrumbSchema(items: Crumb[]) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: serviceName,
-    description: serviceDescription,
-    url: serviceUrl,
-    provider: {
-      "@type": clinicConfig.schemaType[0],
-      name: clinicConfig.name,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: clinicConfig.streetAddress,
-        addressLocality: clinicConfig.city,
-        postalCode: clinicConfig.postalCode,
-        addressCountry: "TR",
-      },
-    },
-    areaServed: {
-      "@type": "City",
-      name: "Isparta",
-    },
-  };
-}
-
-export function generateFAQSchema(
-  faqs: Array<{ question: string; answer: string }>
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-}
-
-export function generateBreadcrumbSchema(
-  items: Array<{ name: string; url: string }>
-) {
-  return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
+    itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
-      position: index + 1,
+      position: i + 1,
       name: item.name,
-      item: item.url,
+      item: absolute(item.path),
     })),
   };
 }
-
-export function generateArticleSchema(article: {
-  title: string;
-  description: string;
-  url: string;
-  datePublished: string;
-  dateModified?: string;
-  image?: string;
-}) {
+export function serviceSchema(service: Service) {
+  const url = absolute("/hizmetler/" + service.slug);
   return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.description,
-    url: article.url,
-    datePublished: article.datePublished,
-    dateModified: article.dateModified || article.datePublished,
-    author: {
-      "@type": "Organization",
-      name: clinicConfig.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: clinicConfig.name,
-    },
+    "@type": "Service",
+    "@id": url + "#hizmet",
+    url,
+    name: service.title,
+    serviceType: service.title,
+    description: service.summary,
+    areaServed: { "@type": "City", name: c.city },
+    provider: { "@id": businessId },
   };
 }
-
-export function generateWebsiteSchema() {
+export function articleSchema(guide: Guide) {
+  const url = absolute("/blog/" + guide.slug);
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: clinicConfig.name,
-    url: clinicConfig.siteUrl,
-    description: clinicConfig.tagline,
-    publisher: {
-      "@type": "Organization",
-      name: clinicConfig.name,
-    },
+    "@type": "BlogPosting",
+    "@id": url + "#yazi",
+    headline: guide.title,
+    description: guide.excerpt,
+    url,
+    mainEntityOfPage: url,
+    author: { "@id": businessId },
+    publisher: { "@id": businessId },
+    datePublished: guide.day + "T12:00:00+03:00",
+    dateModified: revisionDate + "T12:00:00+03:00",
+    inLanguage: "tr",
+    citation: guide.source.url,
   };
 }

@@ -1,49 +1,8 @@
 # Estemita Klinik
 
-> Isparta'da profesyonel cilt bakımı ve medikal estetik hizmetleri sunan Estemita Klinik'in resmi web sitesidir.
+Isparta, Fatih Mahallesi’nde randevu ile hizmet veren bakım merkezi.
 
-## Kuruluş Bilgileri
-
-- İşletme Adı: Estemita Klinik
-- Konum: Isparta, Türkiye
-- Adres: Fatih Mahallesi 156. Cadde No:14 KOÇ İŞ MERKEZİ K:2 D:4, Isparta 32200
-- Telefon: 0246 260 28 28
-- WhatsApp: 0530 728 00 32
-- Google Haritalar: https://share.google/bThYDxbXRCEGBuLDV
-- Instagram: https://www.instagram.com/estemitaklinik/
-
-## Hizmetler
-
-- Cilt Bakımı: /hizmetler/cilt-bakimi
-- Lazer Epilasyon: /hizmetler/lazer-epilasyon
-- BodyFX Bölgesel İncelme: /hizmetler/bodyfx
-- Dermapen: /hizmetler/dermapen
-- Altın İğne: /hizmetler/altin-igne
-
-## Sayfa Haritası
-
-- Ana Sayfa: /
-- Hakkımızda: /hakkimizda
-- Hizmetler: /hizmetler
-- Blog: /blog
-- İletişim: /iletisim
-- KVKK Aydınlatma Metni: /kvkk
-- Gizlilik Politikası: /gizlilik-politikasi
-- Çerez Politikası: /cerez-politikasi
-
-## Blog Yazıları
-
-- Isparta Cilt Bakımı Rehberi: /blog/isparta-cilt-bakimi-rehberi
-- Lazer Epilasyon Öncesi Dikkat Edilmesi Gerekenler: /blog/lazer-epilasyon-oncesi-dikkat-edilmesi-gerekenler
-- Dermapen Nedir, Kimler İçin Uygundur?: /blog/dermapen-nedir-kimler-icin-uygundur
-- Altın İğne ve Cilt Yenileme: /blog/altin-igne-ve-cilt-yenileme
-- BodyFX Bölgesel İncelme Hakkında Bilmeniz Gerekenler: /blog/bodyfx-bolgesel-incelme-hakkinda-bilmeniz-gerekenler
-
-## Randevu
-
-Randevu talebi WhatsApp üzerinden alınmaktadır.
-WhatsApp: https://wa.me/905307280032
-
-## Etik Bilgilendirme
-
-Estemita Klinik'te sunulan tüm hizmetlerde uygulama sonuçları kişiden kişiye değişebilir. Kesin sonuç veya garanti taahhüdü verilmemektedir. Detaylı bilgi için uzman değerlendirmesi önerilir.
+- [Hizmetler](https://estemita.com/hizmetler)
+- [Bakım rehberi](https://estemita.com/blog)
+- [Merkez hakkında](https://estemita.com/hakkimizda)
+- [Randevu, adres ve saatler](https://estemita.com/iletisim)
